@@ -73,13 +73,15 @@ Papéis usam o contorno orgânico da imagem, sem recortar o texto. Controles tê
 
 ## Components
 
-Os filtros usam botões com `aria-pressed`. As linhas abrem detalhes em um diálogo nativo, fechado por botão, Escape ou clique fora. O foco usa contorno dourado de 3px. Jogos ainda indisponíveis e modos extras são identificados como em desenvolvimento.
+Os filtros usam botões com `aria-pressed`. As linhas abrem detalhes em um diálogo nativo, fechado por botão, Escape ou clique fora. O foco usa contorno dourado de 3px. Os modos extras são identificados como em desenvolvimento.
 
 A entrada do pergaminho usa GSAP; fitas oscilam em ciclos de seis segundos. Motion controla a reorganização dos grupos, o destaque deslizante dos filtros, as transições do catálogo, a resposta dos bilhetes e a entrada/saída do diálogo. A duração padrão é 280ms, o filtro usa 250ms e a saída do diálogo usa 170ms. O foco permanece no diálogo nativo durante sua saída e retorna ao botão de origem ao fechar.
 
 O botão de pausa e `prefers-reduced-motion` desativam as transições de Motion e seus gestos espaciais. Cada elemento tem um único responsável por suas transformações: GSAP na abertura, Motion nos componentes React e Phaser no canvas. Phaser pausa fora da tela e limita a quantidade de peças.
 
 O jogo da memória é uma mesa em verde-petróleo com moldura de madeira, cartas de proporção 0,84 e imagens reais dos personagens. Motion controla a virada em 3D, com troca instantânea quando o movimento é reduzido. O nível de 12 pares usa seis colunas no desktop; abaixo de 700px todos os níveis usam quatro. A pausa da partida oculta as cartas e interrompe o tempo; ela é independente da pausa das animações decorativas.
+
+Os demais jogos do mural reutilizam a mesma mesa em verde-petróleo, o placar, a pausa (que oculta o tabuleiro) e o modal de vitória com salvamento local ou online. Peças, letras, termos e cartas usam pergaminho sobre a mesa; seleção usa o contorno dourado, acerto usa verde e erro usa vermelho. Todos aceitam toque/clique; o Sudoku também aceita teclado (setas e números) e Encaixar formas também aceita arrastar.
 
 O painel `/admin` é uma superfície de operação: fundo neutro claro, Baloo para leitura e títulos compactos (28px), ações em verde-petróleo e listas tabulares. Usa navegação lateral, tabela e editor em colunas; abaixo de 850px a navegação passa ao topo e abaixo de 650px o editor passa para baixo da tabela. O painel não reproduz as animações decorativas do mural. Imagens têm prévia e ações de edição/exclusão usam ícones com nomes acessíveis.
 
