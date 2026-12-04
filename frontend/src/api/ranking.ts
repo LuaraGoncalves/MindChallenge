@@ -39,10 +39,10 @@ export function saveLocalScore(entry: Omit<RankingEntry, 'id' | 'createdAt'>) {
 }
 
 export const rankingApi = {
-  submit: (playerName: string, score: number) => request<RankingEntry>('/api/rankings', {
-    method: 'POST', body: JSON.stringify({ playerName, gameSlug: GAME_SLUG, score }),
+  submit: (playerName: string, score: number, gameSlug = GAME_SLUG) => request<RankingEntry>('/api/rankings', {
+    method: 'POST', body: JSON.stringify({ playerName, gameSlug, score }),
   }),
-  top: () => request<RankingEntry[]>(`/api/rankings/${GAME_SLUG}`),
+  top: (gameSlug = GAME_SLUG) => request<RankingEntry[]>(`/api/rankings/${encodeURIComponent(gameSlug)}`),
   me: () => request<{ username: string }>('/api/auth/me'),
   login: (username: string, password: string) => request<{ username: string }>('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }),
   register: (username: string, password: string) => request<{ username: string }>('/api/auth/register', { method: 'POST', body: JSON.stringify({ username, password }) }),

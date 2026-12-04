@@ -5,6 +5,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { Challenge, ChallengeGroup, ExtraMode } from '../api/gameCatalog';
 import { useGameCatalog } from '../hooks/useGameCatalog';
 import { ChallengeDetails } from './ChallengeDetails';
+import { playableGames } from '../features/games/gameSlugs';
 
 const icons: Record<string, LucideIcon> = {
   cards: Layers, shapes: Shapes, palette: Palette, letters: BookOpen, numbers: Brain,
@@ -40,7 +41,7 @@ function ChallengeGroupSheet({ group, onSelect }: { group: ChallengeGroup; onSel
           </li>
         ))}
       </ul>
-      <div className="sheet-bottom"><span>Escolha um desafio para conhecer</span><Sparkles size={18} /></div>
+      <div className="sheet-bottom"><span>Escolha um desafio para jogar</span><Sparkles size={18} /></div>
     </article>
   );
 }
@@ -59,13 +60,13 @@ function ExtraModeTicket({ mode, canAnimate }: { mode: ExtraMode; canAnimate: bo
   );
 }
 
-export function ChallengeSections({ canAnimate, onPlayMemory }: { canAnimate: boolean; onPlayMemory: () => void }) {
+export function ChallengeSections({ canAnimate, onPlay }: { canAnimate: boolean; onPlay: (slug: string) => void }) {
   const { data, error, loading, retry } = useGameCatalog();
   const [filter, setFilter] = useState<Filter>('all');
   const [selected, setSelected] = useState<Challenge>();
 
   function selectGame(game: Challenge) {
-    if (game.slug === 'memory-kids') onPlayMemory();
+    if (playableGames.has(game.slug)) onPlay(game.slug);
     else setSelected(game);
   }
 

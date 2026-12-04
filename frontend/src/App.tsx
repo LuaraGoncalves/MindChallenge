@@ -9,6 +9,7 @@ import { ExperimentCarousel } from './components/ExperimentCarousel';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference';
 import { rankingApi } from './api/ranking';
 import { PlayerAccountDialog } from './features/memory/PlayerAccountDialog';
+import { GameChallenge } from './features/games/GameChallenge';
 
 const MemoryChallenge = lazy(() => import('./features/memory/MemoryChallenge'));
 const AdminPanel = lazy(() => import('./features/admin/AdminPanel'));
@@ -17,12 +18,17 @@ gsap.registerPlugin(useGSAP);
 function GameApp() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [motionEnabled, setMotionEnabled] = useState(true);
-  const [memoryOpen, setMemoryOpen] = useState(false);
+  const [activeGame, setActiveGame] = useState<string>();
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountName, setAccountName] = useState('');
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotionPreference();
   const canAnimate = motionEnabled && !reducedMotion;
+
+  function closeGame() {
+    setActiveGame(undefined);
+    returnFocusRef.current?.focus();
+  }
 
   useEffect(() => { rankingApi.me().then((account) => setAccountName(account.username)).catch(() => setAccountName('')); }, []);
 
@@ -45,14 +51,15 @@ function GameApp() {
       }} />
       {accountOpen && <PlayerAccountDialog onClose={() => setAccountOpen(false)} onLogin={setAccountName} />}
       <main>
-        <ChallengeSections canAnimate={canAnimate} onPlayMemory={() => {
-          returnFocusRef.current = document.activeElement as HTMLElement;
-          setMemoryOpen(true);
-          if (memoryOpen) document.getElementById('memoria')?.scrollIntoView({ behavior: canAnimate ? 'smooth' : 'instant' });
+        <ChallengeSections canAnimate={canAnimate} onPlay={(slug) => {
+          if (!activeGame) returnFocusRef.current = document.activeElement as HTMLElement;
+          setActiveGame(slug);
+          if (slug === activeGame) document.querySelector('.game-section h2, #memoria h2')?.scrollIntoView({ behavior: canAnimate ? 'smooth' : 'instant' });
         }} />
-        {memoryOpen && <Suspense fallback={<div className="memory-message" role="status">Preparando o tabuleiro…</div>}>
-          <MemoryChallenge canAnimate={canAnimate} onClose={() => { setMemoryOpen(false); returnFocusRef.current?.focus(); }} />
+        {activeGame === 'memory-kids' && <Suspense fallback={<div className="memory-message" role="status">Preparando o tabuleiro…</div>}>
+          <MemoryChallenge canAnimate={canAnimate} onClose={closeGame} />
         </Suspense>}
+        {activeGame && activeGame !== 'memory-kids' && <GameChallenge key={activeGame} slug={activeGame} canAnimate={canAnimate} onClose={closeGame} />}
         <ExperimentCarousel motionEnabled={canAnimate} />
       </main>
       <footer className="site-footer page-width">
