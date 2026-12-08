@@ -4,8 +4,8 @@ MindChallenge é um projeto de plataforma de jogos mentais com visual de tabulei
 
 ## Estado do projeto
 
-- Implementado: mural de desafios com filtros, os nove jogos do mural (memória com personagens da PokéAPI, encaixar formas, sequência de cores, letras e palavras, Sudoku, puzzle, sequência lógica, cartas viradas e desafio matemático), cada um com placar próprio, cadastro e login de jogadores, envio de resultados ao placar online ou salvamento local, demonstração interativa em Phaser e carrossel arrastável com prévias animadas na Mesa de experimentos.
-- A Mesa de experimentos reúne prévias animadas dos jogos e uma demonstração interativa em Phaser. Vídeos reais ainda não estão incluídos; podem ser adicionados depois como arquivos de mídia do frontend.
+- Implementado: mural de desafios com filtros, os nove jogos do mural (memória com personagens da PokéAPI, encaixar formas, sequência de cores, letras e palavras, Sudoku, puzzle, sequência lógica, cartas viradas e desafio matemático), cada um com placar próprio, cadastro e login de jogadores, envio de resultados ao placar online ou salvamento local, e carrossel arrastável na Mesa de experimentos com uma prévia animada de cada jogo e botão para jogar.
+- A Mesa de experimentos mostra uma prévia animada de cada um dos nove jogos, parecida com a partida real. Tocar na prévia mostra uma jogada; o botão “Jogar” abre o jogo.
 - Painel administrativo em `/admin` para gerenciar temas e personagens, com login por sessão, upload de imagens e coleções próprias no jogo. Consulte o [guia de administração](docs/ADMIN.md) para configurar sua conta.
 - Preparado no código: persistência com JPA/Flyway, PostgreSQL no Docker Compose e workflow de validação no GitHub Actions.
 - Pendente: modos extras (Arcade, Reflexos, Diário e Torneios) e validação de partidas no servidor para evitar pontuações inventadas.
@@ -19,7 +19,7 @@ MindChallenge é um projeto de plataforma de jogos mentais com visual de tabulei
 
 ## Tecnologias
 
-- React, TypeScript, Vite, Tailwind CSS, GSAP, Motion e Phaser
+- React, TypeScript, Vite, Tailwind CSS, GSAP e Motion
 - Java 17, Spring Boot, Spring Data JPA, Flyway e PostgreSQL
 - Docker, Docker Compose e GitHub Actions
 

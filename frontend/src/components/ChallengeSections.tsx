@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowRight, BookOpen, Brain, Clock3, Compass, Crown, Flame, Gamepad2, Layers, Palette, Puzzle, Shapes, Sparkles, Trophy, Zap } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -6,6 +6,7 @@ import type { Challenge, ChallengeGroup, ExtraMode } from '../api/gameCatalog';
 import { useGameCatalog } from '../hooks/useGameCatalog';
 import { ChallengeDetails } from './ChallengeDetails';
 import { playableGames } from '../features/games/gameSlugs';
+import { hideSplash } from '../splash';
 
 const icons: Record<string, LucideIcon> = {
   cards: Layers, shapes: Shapes, palette: Palette, letters: BookOpen, numbers: Brain,
@@ -64,6 +65,9 @@ export function ChallengeSections({ canAnimate, onPlay }: { canAnimate: boolean;
   const { data, error, loading, retry } = useGameCatalog();
   const [filter, setFilter] = useState<Filter>('all');
   const [selected, setSelected] = useState<Challenge>();
+
+  // A tela de abertura fica até o mural receber os jogos (ou falhar, para mostrar "Tentar novamente").
+  useEffect(() => { if (!loading) hideSplash(); }, [loading]);
 
   function selectGame(game: Challenge) {
     if (playableGames.has(game.slug)) onPlay(game.slug);
