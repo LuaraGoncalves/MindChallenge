@@ -136,27 +136,57 @@ h1 { font-family: 'Pirata One', serif; font-size: 80px; font-weight: 400; line-h
 .experiment-card-heading small { font-size: 10px; letter-spacing: .08em; }
 .experiment-card h3 { margin-top: 12px; font-family: 'Pirata One', serif; font-size: 25px; font-weight: 400; }
 .experiment-card > p { min-height: 23px; color: #755740; font-size: 13px; }
-.experiment-real-demo { position: relative; overflow: hidden; }
-.experiment-real-demo .phaser-frame { aspect-ratio: 1.7 / 1; border-width: 5px; }
-.experiment-real-demo .phaser-frame canvas { width: 100% !important; height: 100% !important; object-fit: contain; }
-.experiment-real-demo .reset-demo { top: 10px; right: 10px; width: 32px; height: 32px; }
-.experiment-memory, .experiment-shapes, .experiment-puzzle, .experiment-colors { height: 165px; display: flex; align-items: center; justify-content: center; gap: 12px; overflow: hidden; color: #f3dfba; background: #233b35; border: 5px solid #93613e; }
-.experiment-memory button { display: grid; place-items: center; width: 54px; height: 72px; padding: 0; color: #f3dfba; background: linear-gradient(145deg, #31766e, #194b46); border: 2px solid #d3ab57; border-radius: 5px; box-shadow: 3px 6px 8px #100a0850; backface-visibility: hidden; transform-style: preserve-3d; cursor: pointer; }
-.experiment-memory button:focus-visible, .experiment-shapes button:focus-visible, .experiment-puzzle button:focus-visible, .experiment-colors button:focus-visible { outline: 3px solid #f4c951; outline-offset: 3px; }
-.experiment-shapes button { padding: 0; color: #d3ab57; background: transparent; border: 0; filter: drop-shadow(3px 6px 2px #100a0870); transform-style: preserve-3d; cursor: pointer; }
-.experiment-shapes button:nth-child(2) { color: #a3c1a0; }
-.experiment-shapes button:nth-child(3) { color: #e8c1a0; }
-.experiment-puzzle { display: grid; grid-template-columns: repeat(2, 54px); grid-template-rows: repeat(2, 54px); gap: 0; }
-.experiment-puzzle button { display: grid; place-items: center; padding: 0; color: #f3dfba; background: linear-gradient(145deg, #31766e, #194b46); border: 1px solid #d3ab57; box-shadow: 2px 4px 5px #100a0860; transform-style: preserve-3d; cursor: pointer; }
-.experiment-colors button { width: 45px; height: 70px; padding: 0; border: 2px solid #f3dfba; border-radius: 24px 24px 8px 8px; cursor: pointer; }
+.demo-section .section-heading, .demo-section .section-intro, .experiment-controls > span { user-select: none; }
+.experiment-stage { position: relative; display: flex; width: 100%; height: 165px; align-items: center; justify-content: center; padding: 10px; overflow: hidden; color: #f3dfba; background: #233b35; border: 5px solid #93613e; border-radius: 0; cursor: pointer; perspective: 600px; }
+.experiment-stage:focus-visible { outline: 3px solid #f4c951; outline-offset: 3px; }
+.experiment-play { min-height: 36px; margin-top: 12px; padding: 7px 16px; font-size: 13px; gap: 8px; }
+.scene-caption { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; color: #d6dabb; font-size: 11px; }
+
+.scene-memory, .scene-flipped { display: grid; gap: 10px; }
+.scene-memory { grid-template-columns: repeat(4, 50px); }
+.scene-flipped { grid-template-columns: repeat(3, 40px); gap: 8px; }
+.scene-card { position: relative; display: block; width: 50px; height: 62px; transform-style: preserve-3d; }
+.scene-card.small { width: 40px; height: 50px; }
+.scene-card-back, .scene-card-front { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 5px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 2px 4px 6px #0b201b80; }
+.scene-card-back { color: #e9d6a6; background: #275b55; border: 2px solid #c3a365; font: 400 15px 'Pirata One', serif; }
+.scene-card-front { color: #246d68; background: #f3dfba url('/assets/parchment.png') center / 100% 100%; border: 2px solid #d3ab57; transform: rotateY(180deg); }
+.scene-card.is-matched .scene-card-front { border-color: #5b9d78; background-color: #d5e2b9; }
+
+.scene-shapes { display: grid; gap: 14px; }
+.scene-shape-row { display: grid; grid-template-columns: repeat(3, 48px); gap: 14px; }
+.scene-slot, .scene-piece { width: 48px; height: 48px; overflow: visible; }
+.scene-piece { filter: drop-shadow(2px 4px 2px #0b201b90); }
+
+.scene-colors { display: grid; grid-template-columns: repeat(2, 58px); gap: 10px; }
+.scene-pad { display: block; width: 58px; height: 58px; border: 3px solid #f3dfba; border-radius: 12px; }
+
+.scene-letters { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scene-emoji { font-size: 34px; line-height: 1; }
+.scene-word { display: flex; gap: 6px; }
+.scene-slot-letter { display: grid; place-items: center; width: 30px; height: 30px; color: #f4c951; border-bottom: 3px solid #d3ab57; font: 700 20px/1 'Baloo', sans-serif; }
+.scene-tile { display: grid; place-items: center; width: 30px; height: 32px; color: #493226; background: #f6e7c8; border: 2px solid #c3a365; border-radius: 4px; box-shadow: 0 3px 0 #93613e; font: 700 18px/1 'Baloo', sans-serif; }
+
+.scene-sudoku { display: grid; grid-template-columns: repeat(3, 38px); border: 3px solid #493226; background: #fbf1dc; }
+.scene-cell { display: grid; place-items: center; width: 38px; height: 38px; color: #246d68; border: 1px solid #c3a36599; font: 700 19px/1 'Baloo', sans-serif; }
+.scene-cell.is-given { color: #493226; }
+.scene-cell.is-filled { color: #3f8a5f; background: #d7e4c3; }
+
+.scene-puzzle { display: grid; grid-template-columns: repeat(2, 58px); gap: 2px; padding: 2px; background: #3a2a1f; border: 3px solid #93613e; }
+.scene-puzzle-piece { display: block; width: 58px; height: 58px; background-size: 200%; background-repeat: no-repeat; }
+
+.scene-sequence { display: flex; align-items: center; gap: 6px; padding-bottom: 14px; }
+.scene-term { display: grid; place-items: center; min-width: 40px; height: 44px; padding: 0 4px; color: #493226; background: #f3dfba url('/assets/parchment.png') center / 100% 100%; border: 2px solid #c3a365; border-radius: 5px; font: 700 18px/1 'Baloo', sans-serif; }
+.scene-term.is-missing { color: #f3dfba; background: #183530; border: 2px dashed #d3ab57; }
+.scene-term.is-right { background: #3f8a5f; border-style: solid; }
+
+.scene-math { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding-bottom: 14px; }
+.scene-timer { width: 80%; height: 8px; background: #183530; border: 1px solid #5c8a7b; border-radius: 5px; overflow: hidden; }
+.scene-timer span { display: block; height: 100%; background: #d3ab57; }
+.scene-equation { color: #f6dfb5; font: 400 38px/1 'Pirata One', serif; }
+.scene-equation .is-right { color: #a7e0b8; }
 .experiment-dots { display: flex; justify-content: center; gap: 9px; padding-top: 3px; }
 .experiment-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #b99165; }
 .experiment-dots button.active { width: 27px; border-radius: 8px; background: #d3ab57; }
-.phaser-frame { position: relative; width: 100%; aspect-ratio: 2 / 1; border: 9px solid #93613e; outline: 2px solid #311c14; box-shadow: inset 0 2px 4px #100a08, var(--shadow); background: #233b35; overflow: hidden; }
-.phaser-frame canvas { display: block; max-width: 100%; }
-.demo-tool { position: relative; }
-.reset-demo { position: absolute; right: 22px; top: 22px; background: #233b35; color: #f4deb5; }
-.game-loading { aspect-ratio: 2/1; display: grid; place-items: center; background: #233b35; }
 .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 25px 0 32px; border-top: 1px solid #b991654f; }
 .site-footer p { font-size: 12px; color: #dfc29a; }
 .back-top { display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
@@ -478,9 +508,7 @@ h1 { font-family: 'Pirata One', serif; font-size: 80px; font-weight: 400; line-h
   .demo-section .section-heading { flex-wrap: wrap; }
   .demo-section .cloth-label { margin-left: 35px; }
   .demo-section .section-rule { display: none; }
-  .phaser-frame { border-width: 5px; }
   .experiment-card { flex-basis: min(300px, 84vw); }
-  .experiment-memory, .experiment-shapes, .experiment-puzzle, .experiment-colors { height: 145px; }
   .section-intro { font-size: 13px; }
   .site-footer { gap: 15px; }
 }

@@ -77,7 +77,7 @@ Os filtros usam botões com `aria-pressed`. As linhas abrem detalhes em um diál
 
 A entrada do pergaminho usa GSAP; fitas oscilam em ciclos de seis segundos. Motion controla a reorganização dos grupos, o destaque deslizante dos filtros, as transições do catálogo, a resposta dos bilhetes e a entrada/saída do diálogo. A duração padrão é 280ms, o filtro usa 250ms e a saída do diálogo usa 170ms. O foco permanece no diálogo nativo durante sua saída e retorna ao botão de origem ao fechar.
 
-O botão de pausa e `prefers-reduced-motion` desativam as transições de Motion e seus gestos espaciais. Cada elemento tem um único responsável por suas transformações: GSAP na abertura, Motion nos componentes React e Phaser no canvas. Phaser pausa fora da tela e limita a quantidade de peças.
+O botão de pausa e `prefers-reduced-motion` desativam as transições de Motion e seus gestos espaciais. Cada elemento tem um único responsável por suas transformações: GSAP na abertura e Motion nos componentes React. A Mesa de experimentos tem uma prévia por jogo, feita com HTML/SVG e Motion, reproduzindo a aparência da partida real; tocar na prévia mostra uma jogada e o botão “Jogar” abre o jogo.
 
 O jogo da memória é uma mesa em verde-petróleo com moldura de madeira, cartas de proporção 0,84 e imagens reais dos personagens. Motion controla a virada em 3D, com troca instantânea quando o movimento é reduzido. O nível de 12 pares usa seis colunas no desktop; abaixo de 700px todos os níveis usam quatro. A pausa da partida oculta as cartas e interrompe o tempo; ela é independente da pausa das animações decorativas.
 

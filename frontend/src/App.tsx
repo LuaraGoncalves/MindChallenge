@@ -10,6 +10,7 @@ import { useReducedMotionPreference } from './hooks/useReducedMotionPreference';
 import { rankingApi } from './api/ranking';
 import { PlayerAccountDialog } from './features/memory/PlayerAccountDialog';
 import { GameChallenge } from './features/games/GameChallenge';
+import { hideSplash } from './splash';
 
 const MemoryChallenge = lazy(() => import('./features/memory/MemoryChallenge'));
 const AdminPanel = lazy(() => import('./features/admin/AdminPanel'));
@@ -24,6 +25,13 @@ function GameApp() {
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotionPreference();
   const canAnimate = motionEnabled && !reducedMotion;
+
+  function playGame(slug: string) {
+    if (!activeGame) returnFocusRef.current = document.activeElement as HTMLElement;
+    setActiveGame(slug);
+    // O jogo aparece logo abaixo do mural; se já estava aberto, rola até ele.
+    if (slug === activeGame) document.querySelector('.game-section h2, #memoria h2')?.scrollIntoView({ behavior: canAnimate ? 'smooth' : 'instant' });
+  }
 
   function closeGame() {
     setActiveGame(undefined);
@@ -51,16 +59,12 @@ function GameApp() {
       }} />
       {accountOpen && <PlayerAccountDialog onClose={() => setAccountOpen(false)} onLogin={setAccountName} />}
       <main>
-        <ChallengeSections canAnimate={canAnimate} onPlay={(slug) => {
-          if (!activeGame) returnFocusRef.current = document.activeElement as HTMLElement;
-          setActiveGame(slug);
-          if (slug === activeGame) document.querySelector('.game-section h2, #memoria h2')?.scrollIntoView({ behavior: canAnimate ? 'smooth' : 'instant' });
-        }} />
+        <ChallengeSections canAnimate={canAnimate} onPlay={playGame} />
         {activeGame === 'memory-kids' && <Suspense fallback={<div className="memory-message" role="status">Preparando o tabuleiro…</div>}>
           <MemoryChallenge canAnimate={canAnimate} onClose={closeGame} />
         </Suspense>}
         {activeGame && activeGame !== 'memory-kids' && <GameChallenge key={activeGame} slug={activeGame} canAnimate={canAnimate} onClose={closeGame} />}
-        <ExperimentCarousel motionEnabled={canAnimate} />
+        <ExperimentCarousel motionEnabled={canAnimate} onPlay={playGame} />
       </main>
       <footer className="site-footer page-width">
         <a className="brand-mark" href="#inicio"><Brain size={24} />MindChallenge</a>
@@ -74,6 +78,7 @@ function GameApp() {
 
 export default function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/admin') {
+    hideSplash();
     return <Suspense fallback={<p role="status">Carregando administração…</p>}><AdminPanel /></Suspense>;
   }
   return <GameApp />;

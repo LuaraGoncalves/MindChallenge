@@ -7,9 +7,86 @@
     <meta name="description" content="Explore o mural de desafios do MindChallenge: memória, lógica e reflexos em um universo de aventuras." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MindChallenge | Mural de desafios</title>
+    <style>
+      /* Tela de abertura: aparece antes do JavaScript e some quando o mural recebe os jogos. */
+      @font-face { font-family: 'Pirata One'; src: url('/fonts/PirataOne-Regular.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'Baloo'; src: url('/fonts/Baloo2.ttf') format('truetype'); font-weight: 400 800; font-display: swap; }
+      html, body { margin: 0; background: #2c1d19; }
+      #splash { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; color: #f3dfba; background: radial-gradient(circle at 50% 42%, #3d2a22 0%, #2c1d19 62%); font-family: 'Baloo', sans-serif; transition: opacity .5s ease, visibility .5s; }
+      #splash.is-hidden { opacity: 0; visibility: hidden; }
+      .splash-logo { width: 132px; height: 132px; filter: drop-shadow(0 10px 18px #0e0705aa); }
+      .splash-logo .tile { animation: splash-breathe 2.4s ease-in-out infinite; transform-origin: 32px 32px; }
+      .splash-logo .brain { animation: splash-glow 2.4s ease-in-out infinite; }
+      .splash-logo .pulse { stroke-dasharray: 60; stroke-dashoffset: 60; animation: splash-draw 2.4s ease-in-out infinite; }
+      .splash-logo .ring { stroke-dasharray: 6 5; animation: splash-turn 9s linear infinite; transform-origin: 32px 32px; }
+      .splash-name { font: 400 44px/1.1 'Pirata One', serif; color: #f6dfb5; text-shadow: 0 3px 0 #170b08; }
+      .splash-message { min-height: 24px; max-width: 34ch; color: #e0bf94; font-size: 16px; transition: opacity .35s ease; }
+      .splash-message.is-changing { opacity: 0; }
+      .splash-dots { display: flex; gap: 8px; }
+      .splash-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d3ab57; animation: splash-dot 1.2s ease-in-out infinite; }
+      .splash-dots span:nth-child(2) { animation-delay: .15s; }
+      .splash-dots span:nth-child(3) { animation-delay: .3s; }
+      .splash-note { max-width: 36ch; color: #b99165; font-size: 13px; opacity: 0; transition: opacity .6s ease; }
+      .splash-note.is-visible { opacity: 1; }
+      @keyframes splash-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+      @keyframes splash-glow { 0%, 100% { stroke: #f3dfba; } 50% { stroke: #fff6dc; } }
+      @keyframes splash-draw { 0% { stroke-dashoffset: 60; } 55%, 75% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+      @keyframes splash-turn { to { transform: rotate(360deg); } }
+      @keyframes splash-dot { 0%, 100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(-6px); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash *, #splash { animation: none !important; transition: none !important; }
+        .splash-logo .pulse { stroke-dashoffset: 0; }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-busy="true">
+      <svg class="splash-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="tile" width="64" height="64" rx="14" fill="#246d68" />
+        <path class="brain" d="M32 13c-7 0-12 5-12 11-5 2-8 6-8 12 0 7 5 12 12 13 2 3 5 4 8 4V13Zm0 0c7 0 12 5 12 11 5 2 8 6 8 12 0 7-5 12-12 13-2 3-5 4-8 4" fill="none" stroke="#f3dfba" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
+        <path class="pulse" d="M20 29h7l4-6 4 18 4-8h7" fill="none" stroke="#d3ab57" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" />
+        <circle class="ring" cx="32" cy="32" r="25" fill="none" stroke="#d3ab57" stroke-opacity=".65" stroke-width="1.5" />
+      </svg>
+      <div class="splash-name">MindChallenge</div>
+      <p class="splash-message" id="splash-message">Espalhando os pergaminhos pelo mural…</p>
+      <div class="splash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="splash-note" id="splash-note">Na primeira visita do dia, o mural pode levar até um minuto para acordar. Vale a espera!</p>
+    </div>
     <div id="root"></div>
+    <script>
+      (function () {
+        var splash = document.getElementById('splash');
+        var message = document.getElementById('splash-message');
+        var messages = [
+          'Espalhando os pergaminhos pelo mural…',
+          'Embaralhando as cartas da memória…',
+          'Afiando as peças do quebra-cabeça…',
+          'Acendendo as cores da sequência…',
+          'Escondendo números no Sudoku…',
+          'Separando as letras das palavras…',
+          'Aquecendo a mente para o desafio…',
+        ];
+        var index = 0;
+        var rotate = setInterval(function () {
+          message.classList.add('is-changing');
+          setTimeout(function () {
+            index = (index + 1) % messages.length;
+            message.textContent = messages[index];
+            message.classList.remove('is-changing');
+          }, 350);
+        }, 2800);
+        var note = setTimeout(function () { document.getElementById('splash-note').classList.add('is-visible'); }, 8000);
+        // O app chama esta função quando o mural está pronto. Depois de 90 s a tela sai de qualquer jeito.
+        window.hideSplash = function () {
+          if (!splash || splash.classList.contains('is-hidden')) return;
+          clearInterval(rotate); clearTimeout(note);
+          splash.classList.add('is-hidden');
+          splash.setAttribute('aria-hidden', 'true');
+          setTimeout(function () { splash.remove(); }, 600);
+        };
+        setTimeout(window.hideSplash, 90000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

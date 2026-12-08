@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMachine } from '@xstate/react';
 import { motion } from 'motion/react';
-import Phaser from 'phaser';
+import { shuffle } from '../games/gameUtils';
 import { ArrowLeft, Brain, Check, Clock3, Layers, LoaderCircle, Pause, Play, RotateCcw, Trophy } from 'lucide-react';
 import { getMemoryCharacters } from '../../api/pokemon';
 import { getCatalogCharacters, getMemoryThemes } from '../../api/memoryCatalog';
@@ -12,7 +12,7 @@ import { VictoryModal } from '../games/VictoryModal';
 import type { VictoryTier } from '../games/VictoryModal';
 
 function makeCards(characters: MemoryCharacter[]): MemoryCard[] {
-  return Phaser.Utils.Array.Shuffle(characters.flatMap((character) => [
+  return shuffle(characters.flatMap((character) => [
     { key: `${character.id}-a`, character }, { key: `${character.id}-b`, character },
   ]));
 }
